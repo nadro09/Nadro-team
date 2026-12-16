@@ -24,11 +24,12 @@ export async function getModelOptions(orgId: string): Promise<ModelOption[]> {
   return options;
 }
 
+// Every model here is served by the workspace's own local runtime (the `ai` service in
+// docker-compose.base44.yml). No third-party AI provider is called and no prompt, document
+// or lead record leaves our infrastructure. To offer another self-hosted model, pull it into
+// the local runtime and add it below.
+export const LOCAL_PROVIDER = "local";
+
 export const MODEL_CATALOGUE = [
-  { provider: "openai", model: "gpt-4o-mini", label: "GPT-4o mini" },
-  { provider: "openai", model: "gpt-4o", label: "GPT-4o" },
-  { provider: "openai", model: "gpt-4.1", label: "GPT-4.1" },
-  { provider: "openai", model: "gpt-4.1-mini", label: "GPT-4.1 mini" },
-  { provider: "anthropic", model: "claude-sonnet-4-20250514", label: "Claude Sonnet 4" },
-  { provider: "anthropic", model: "claude-3-5-sonnet-latest", label: "Claude 3.5 Sonnet" },
+  { provider: LOCAL_PROVIDER, model: "qwen2.5:1.5b", label: "Qwen 2.5 1.5B — self-hosted" },
 ];

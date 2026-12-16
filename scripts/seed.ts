@@ -63,10 +63,16 @@ async function main() {
   await ensureAgents(org.id);
   await db.insert(integrations).values(INTEGRATION_PROVIDERS.map((p) => ({ orgId: org.id, provider: p.key })));
 
+  // The workspace runs on its own local model runtime — no external AI provider.
   await db.insert(modelConfigs).values([
-    { orgId: org.id, provider: "openai", model: "gpt-4o-mini", label: "GPT-4o mini", isDefault: true, purpose: "chat" },
-    { orgId: org.id, provider: "openai", model: "gpt-4o", label: "GPT-4o", purpose: "analysis" },
-    { orgId: org.id, provider: "anthropic", model: "claude-sonnet-4-20250514", label: "Claude Sonnet 4", purpose: "writing" },
+    {
+      orgId: org.id,
+      provider: "local",
+      model: "qwen2.5:1.5b",
+      label: "Qwen 2.5 1.5B — self-hosted",
+      isDefault: true,
+      purpose: "chat",
+    },
   ]);
 
   const [project] = await db

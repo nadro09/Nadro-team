@@ -34,7 +34,7 @@ export type CompletionResult = {
 export class AiNotConfiguredError extends Error {
   constructor() {
     super(
-      "No AI provider is connected. Add an AI_API_KEY in Model settings to enable generation.",
+      "The workspace's own AI runtime is not configured. Start the local model service (AI_BASE_URL) to enable generation.",
     );
     this.name = "AiNotConfiguredError";
   }

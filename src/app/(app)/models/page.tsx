@@ -4,7 +4,7 @@ import { Cpu, KeyRound, Star, Trash2 } from "lucide-react";
 import { db } from "@/lib/db";
 import { modelConfigs, modelUsage } from "@/lib/db/schema";
 import { requireUser } from "@/lib/auth";
-import { aiConfigured } from "@/lib/ai";
+import { aiConfigured, aiStatus } from "@/lib/ai";
 import { MODEL_CATALOGUE } from "@/lib/models";
 import { PageBody } from "@/components/page-body";
 import { Badge, Card, EmptyState, Notice, PageHeader, StatusPill } from "@/components/ui";
@@ -68,7 +68,7 @@ export default async function ModelsPage({
       <PageHeader
         eyebrow="Model settings"
         title="Models"
-        subtitle="Which AI provider the workspace uses, which models agents may pick, and what they cost in tokens."
+        subtitle="Which self-hosted model the workspace runs, which models agents may pick, and what they cost in tokens."
         actions={
           <Link href="/integrations" className="btn-ghost">
             Integration keys live here
@@ -86,15 +86,16 @@ export default async function ModelsPage({
 
       <div className="mb-6 space-y-4">
         {configured ? (
-          <Notice tone="success" title="AI provider connected">
-            An AI provider is configured for this workspace, so chat, drafting and generation
-            features are available.
+          <Notice tone="success" title="Own model connected">
+            This workspace runs on its own local model runtime: prompts, documents and lead data
+            stay inside our infrastructure, and no external AI provider is called.
           </Notice>
         ) : (
-          <Notice tone="warn" title="No AI provider connected">
-            No AI API key is configured, so every AI feature (chat, proposal drafting, creative
-            generation) is disabled and will show an honest notice instead of producing output. Add
-            the <code>AI_API_KEY</code> environment secret to enable it.
+          <Notice tone="warn" title="Local model runtime not connected">
+            The workspace&apos;s own model service is not configured, so every AI feature (chat,
+            proposal drafting, creative generation) shows an honest notice instead of producing
+            output. Start the local model service and set <code>AI_BASE_URL</code> and{" "}
+            <code>AI_API_KEY</code>.
           </Notice>
         )}
         <Notice tone="info" title="Where keys live">
@@ -116,6 +117,10 @@ export default async function ModelsPage({
                 <div className="mt-1">
                   <StatusPill status={configured ? "connected" : "error"} />
                 </div>
+              </div>
+              <div>
+                <p className="label mb-0">Model in use</p>
+                <p className="mt-1 font-mono text-xs">{aiStatus().model}</p>
               </div>
               <div className="sm:col-span-1">
                 <p className="label mb-0">Environment keys (names only)</p>
@@ -301,7 +306,7 @@ export default async function ModelsPage({
                 maxLength={60}
                 list="provider-options"
                 className="input"
-                placeholder="openai"
+                placeholder="local"
               />
               <datalist id="provider-options">
                 {[...new Set(MODEL_CATALOGUE.map((m) => m.provider))].map((provider) => (
@@ -320,7 +325,7 @@ export default async function ModelsPage({
                 maxLength={120}
                 list="model-options"
                 className="input"
-                placeholder="gpt-4o-mini"
+                placeholder="qwen2.5:1.5b"
               />
               <datalist id="model-options">
                 {MODEL_CATALOGUE.map((m) => (
