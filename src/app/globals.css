@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ivory text-ink antialiased dark:bg-night-bg dark:text-night-ink;
+  font-feature-settings: "ss01", "cv01";
+}
+
+::selection {
+  background: #f2c20066;
+}
+
+/* Slim, unobtrusive scrollbars in the chat and side panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+.dark * {
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-paper shadow-soft dark:border-night-line dark:bg-night-panel;
+  }
+  .card-pad {
+    @apply card p-5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-ink/90 dark:bg-chwix dark:text-ink dark:hover:bg-chwix-deep;
+  }
+  .btn-accent {
+    @apply btn bg-chwix text-ink hover:bg-chwix-deep;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-transparent text-ink hover:bg-black/[0.04] dark:border-night-line dark:text-night-ink dark:hover:bg-white/5;
+  }
+  .btn-quiet {
+    @apply btn text-muted hover:bg-black/[0.04] hover:text-ink dark:text-night-muted dark:hover:bg-white/5 dark:hover:text-night-ink;
+  }
+  .btn-danger {
+    @apply btn border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-chwix/40 dark:border-night-line dark:bg-night-panel dark:text-night-ink dark:placeholder:text-night-muted/70 dark:focus:border-white/30;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted dark:text-night-muted;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium;
+  }
+  .kbd {
+    @apply rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted dark:border-night-line dark:text-night-muted;
+  }
+  .page-title {
+    @apply font-display text-2xl tracking-tight text-ink dark:text-night-ink;
+  }
+  .page-sub {
+    @apply mt-1 text-sm text-muted dark:text-night-muted;
+  }
+  .table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-line bg-paper dark:border-night-line dark:bg-night-panel;
+  }
+  .table-base {
+    @apply w-full text-sm;
+  }
+  .table-base thead th {
+    @apply whitespace-nowrap border-b border-line px-4 py-2.5 text-start text-[11px] font-semibold uppercase tracking-wide text-muted dark:border-night-line dark:text-night-muted;
+  }
+  .table-base tbody td {
+    @apply border-b border-line/70 px-4 py-3 align-top dark:border-night-line/70;
+  }
+  .table-base tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .prose-chat {
+    @apply text-[15px] leading-7;
+  }
+  .prose-chat h1,
+  .prose-chat h2,
+  .prose-chat h3 {
+    @apply mb-2 mt-4 font-semibold;
+  }
+  .prose-chat p {
+    @apply mb-3;
+  }
+  .prose-chat ul {
+    @apply mb-3 list-disc space-y-1 ps-5;
+  }
+  .prose-chat ol {
+    @apply mb-3 list-decimal space-y-1 ps-5;
+  }
+  .prose-chat code {
+    @apply rounded bg-black/5 px-1 py-0.5 font-mono text-[13px] dark:bg-white/10;
+  }
+  .prose-chat table {
+    @apply my-3 w-full border-collapse text-sm;
+  }
+  .prose-chat th,
+  .prose-chat td {
+    @apply border border-line px-2 py-1 text-start dark:border-night-line;
+  }
+  .prose-chat a {
+    @apply underline decoration-chwix decoration-2 underline-offset-2;
+  }
+  .prose-chat strong {
+    @apply font-semibold;
+  }
+}
+
+@keyframes caret {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.caret {
+  animation: caret 1s ease-in-out infinite;
+}
